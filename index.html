@@ -7,7 +7,7 @@
 <title>talza Le Radar</title>
 <meta name="description" content="Quoi tourner sur TikTok beauté : les 5 tendances de la quinzaine par mail, gratuitement, lues en 2 minutes. Par Grapper Agency.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#141a3c;--doux:#666a88;--nuit:#141a3c;--accent:#ff3d8b;--bg:#fbfaff;--filet:rgba(20,26,60,.12);
 --titre:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--corps:"Manrope",system-ui,sans-serif}
@@ -164,6 +164,25 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 .suite{text-align:center;margin-top:-40px;position:relative;padding:26px 0 4px;background:linear-gradient(rgba(255,255,255,0),#fff 38%)}
 .suite form{margin:14px auto 0}
 h3.cache,.titre.cache{filter:blur(7px);user-select:none}
+:root{--bg:#f6f2ea;--filet:rgba(20,26,60,.16);--serif:"Instrument Serif",Georgia,serif}
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .1 0 0 0 0 .24 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.haut,.fin{background:var(--bg)}
+.fin{border-top:1px solid var(--filet)}
+h1{font-size:clamp(38px,7.6vw,88px);line-height:.98;letter-spacing:-.045em;max-width:13ch}
+h1 em{font:400 italic 1.1em/.9 var(--serif);letter-spacing:-.02em}
+h2{letter-spacing:-.04em}
+.puce{background:none;border:0;padding:0;font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.surtitre,.lb,.quand{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+form{border-radius:16px;border:1.5px solid var(--nuit);box-shadow:4px 4px 0 var(--nuit)}
+input[type=email]{border-radius:10px}
+button,.btn2,.liens a.plein,.sombre a.btn{border-radius:11px}
+a.btn2[data-achat]{box-shadow:4px 4px 0 var(--accent)}
+.flot{border:1.5px solid var(--nuit);border-radius:12px;box-shadow:4px 4px 0 var(--nuit)}
+.tu .tete{border-radius:16px}
+.tu .rb{border-radius:6px;font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px}
+.etapes div::before{border-radius:10px}
+.fiche{border-radius:18px;border:1.5px solid var(--nuit);box-shadow:6px 6px 0 var(--nuit)}
+@media(max-width:460px){form{border-radius:16px}}
 </style>
 
 </head>
@@ -226,7 +245,7 @@ h3.cache,.titre.cache{filter:blur(7px);user-select:none}
       </article>
     </div>
     <div class="centre" style="margin-top:clamp(32px,5vw,48px)">
-      <p class="compte">4 titres cachés. Débloque-les avec ton mail.</p>
+      <p class="compte">4 titres cachés. Débloque‑les avec ton mail.</p>
         <form id="f4" novalidate style="margin-top:14px">
           <label class="piege">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
           <input id="mail4" type="email" name="email" placeholder="ton@mail.fr" autocomplete="email" aria-label="Ton adresse mail" required>
