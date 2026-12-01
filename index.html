@@ -379,7 +379,8 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 {
   const SERVICE = "https://talza-commande.onrender.com";
   // compteur de visites du tableau de bord : sans cookie, sans IP gardée ; ?moi = Gauthier, jamais compté
-  fetch(SERVICE + "/vue?p=accueil" + (/[?&]moi\b/.test(location.search) ? "&moi" : "")).catch(() => {});
+  const REF = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+  fetch(SERVICE + "/vue?p=accueil" + (REF ? "&ref=" + REF : "") + (/[?&]moi\b/.test(location.search) ? "&moi" : "")).catch(() => {});
   const brancher = (f, r) => f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = new FormData(f), mail = String(d.get("email") || "").trim();
@@ -387,7 +388,7 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
     r.textContent = "Un instant…";
     try {
       const rep = await fetch(SERVICE + "/inscription", { method: "POST",
-        body: JSON.stringify({ email: mail, theme: "beaute", site: d.get("site") || "" }) });
+        body: JSON.stringify({ email: mail, theme: "beaute", site: d.get("site") || "", ref: REF }) });
       if (!rep.ok) throw new Error(rep.status);
       r.textContent = "C'est noté : le numéro en cours arrive dans ta boîte mail dans quelques minutes. Pense à regarder tes promotions ou tes spams.";
       f.reset();
