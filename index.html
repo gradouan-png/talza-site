@@ -261,7 +261,16 @@ h3.cache,.titre.cache{filter:blur(7px);user-select:none}
         <p class="x"><b>×59</b><small>ses vues habituelles</small></p>
       </article>
     </div>
-    <p class="petit centre" style="margin-top:16px">4 titres cachés. Tu les débloques avec ton mail, gratuitement : ils arrivent dans une minute.</p>
+    <div class="centre" style="margin-top:22px">
+      <p class="compte">4 titres cachés. Débloque-les avec ton mail.</p>
+        <form id="f4" novalidate style="margin-top:14px">
+          <label class="piege">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
+          <input id="mail4" type="email" name="email" placeholder="ton@mail.fr" autocomplete="email" aria-label="Ton adresse mail" required>
+          <button type="submit">Débloquer les 5 tendances</button>
+        </form>
+        <p class="retour" id="r4" role="status"></p>
+      <p class="petit">Gratuit. Les 5 arrivent dans ta boîte mail dans une minute.</p>
+    </div>
   </div>
   <div class="in etroit">
     <div class="fiche">
@@ -405,6 +414,7 @@ h3.cache,.titre.cache{filter:blur(7px);user-select:none}
   brancher(document.getElementById("f1"), document.getElementById("r1"));
   brancher(document.getElementById("f2"), document.getElementById("r2"));
   brancher(document.getElementById("f3"), document.getElementById("r3"));
+  brancher(document.getElementById("f4"), document.getElementById("r4"));
 }
 </script>
 </body>
