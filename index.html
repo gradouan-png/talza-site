@@ -303,7 +303,7 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
     <h2 id="questions" class="centre" style="margin-top:clamp(48px,8vw,96px)">Avant de t'inscrire</h2>
     <div class="faq">
       <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Ni carte ni compte, juste ton mail.</p></details>
-      <details><summary>Il se passe quoi après mon inscription ?</summary><p>Tu confirmes ton adresse dans un premier mail, et le numéro en cours arrive aussitôt. Le suivant part le <span data-prochain>17 décembre</span>, puis un le 3 et le 17 de chaque mois. Aucun mail de vente entre deux.</p></details>
+      <details><summary>Il se passe quoi après mon inscription ?</summary><p>Le numéro en cours arrive dans ta boîte mail dans les minutes qui suivent. Le suivant part le <span data-prochain>17 décembre</span>, puis un le 3 et le 17 de chaque mois. Aucun mail de vente entre deux.</p></details>
       <details><summary>Je vois déjà les tendances sur TikTok. Pourquoi ce mail ?</summary><p>Ton fil te montre ce qui est déjà partout. Nous, on cherche les vidéos qui dépassent de loin les vues habituelles de leur compte, on te dit pourquoi ça prend, et comment le tourner.</p></details>
       <details><summary>C'est une formation ?</summary><p>Non. C'est un mail court, avec des vidéos réelles et ce qu'on peut en tirer. On ne te promet aucun chiffre.</p></details>
       <details><summary>Je ne fais pas que de la beauté.</summary><p>Pour l'instant, le Radar couvre la beauté seulement : maquillage, skincare, cheveux, parfum.</p></details>
@@ -387,7 +387,7 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
       const rep = await fetch(SERVICE + "/inscription", { method: "POST",
         body: JSON.stringify({ email: mail, theme: "beaute", site: d.get("site") || "" }) });
       if (!rep.ok) throw new Error(rep.status);
-      r.textContent = "C'est noté. Confirme ton adresse dans le mail qu'on vient de t'envoyer : le numéro arrive juste après.";
+      r.textContent = "C'est noté : le numéro en cours arrive dans ta boîte mail dans quelques minutes. Pense à regarder tes promotions ou tes spams.";
       f.reset();
     } catch (_) {
       r.textContent = "L'inscription n'est pas encore ouverte. Reviens dans quelques jours.";
