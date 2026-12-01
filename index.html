@@ -184,6 +184,10 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 .tend .ligne{grid-template-columns:2.4em 1fr}.tend em{grid-column:2}.tend .suite{grid-column:2}.cache i:nth-child(n+2){display:none}}
 @media(max-width:560px){.liens a.plein{display:none}}
 @media(max-width:460px){form{flex-direction:column;border-radius:26px;padding:8px}input[type=email]{text-align:center;padding:12px}.liens a.plein{display:none}}
+.voile{position:relative;filter:blur(6px);user-select:none;pointer-events:none;opacity:.75}
+.suite{text-align:center;margin-top:-40px;position:relative;padding:26px 0 4px;background:linear-gradient(rgba(255,255,255,0),#fff 38%)}
+.suite form{margin:14px auto 0}
+h3.cache{filter:blur(7px);user-select:none}
 </style>
 
 </head>
@@ -231,56 +235,58 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 <div class="band" id="tendances" style="padding-top:0">
   <div class="in etroit">
     <h2 class="centre">Les 5 tendances de ce numéro</h2>
-    <p class="chapo centre" style="margin-bottom:0">Du 15 au 30 novembre. Une des cinq est donnée en entier, juste en dessous.</p>
+    <p class="chapo centre" style="margin-bottom:0">Du 15 au 30 novembre. Ce qu'elles sont, pourquoi elles marchent, et une expliquée en entier : tout part dans le mail.</p>
   </div>
   <div class="in">
     <div class="tuiles">
       <article class="tu mq">
-        <div class="tete"><span class="rb">Maquillage</span><span class="no">01</span><h3>Le teint froid d'hiver</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
+        <div class="tete"><span class="rb">Maquillage</span><span class="no">01</span><h3 class="cache" aria-label="Titre dans le mail">Une tendance maquillage</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
         <p class="x"><b>×150</b><small>ses vues habituelles</small></p>
-        <p class="quoi">Un maquillage sans bronzer : teint clair, blush rose ou violet haut sur les joues.</p>
       </article>
       <article class="tu mq">
-        <div class="tete"><span class="rb">Maquillage</span><span class="no">02</span><h3>Le combo lèvres, bien posé</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
+        <div class="tete"><span class="rb">Maquillage</span><span class="no">02</span><h3 class="cache" aria-label="Titre dans le mail">Un geste lèvres précis</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
         <p class="x"><b>×9</b><small>ses vues habituelles</small></p>
-        <p class="quoi">Crayon, rouge, gloss : la mauvaise façon de les poser, puis la bonne.</p>
       </article>
       <article class="tu mq offerte">
-        <div class="tete"><span class="rb">Maquillage · Parfum</span><span class="no">03</span><h3>Le petit prix contre le cher</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
+        <div class="tete"><span class="rb">Maquillage · Parfum</span><span class="no">03</span><h3 class="cache" aria-label="Titre dans le mail">Une astuce petit prix</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
         <p class="x"><b>×76</b><small>ses vues habituelles</small></p>
-        <p class="quoi">Un produit à petit prix, testé en vrai ou comparé à un produit de luxe.</p><p class="don">Offerte en entier ci-dessous</p>
+        <p class="don">Son début juste en dessous</p>
       </article>
       <article class="tu ch">
         <div class="tete"><span class="rb">Cheveux</span><span class="no">04</span><h3>La coiffure de fête en moins d'une minute</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
         <p class="x"><b>×441</b><small>ses vues habituelles</small></p>
-        <p class="quoi">Une coiffure pour les soirées de décembre, faite en continu, sans parler.</p>
       </article>
       <article class="tu pf">
-        <div class="tete"><span class="rb">Parfum</span><span class="no">05</span><h3>Les parfums à offrir pour Noël</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
+        <div class="tete"><span class="rb">Parfum</span><span class="no">05</span><h3 class="cache" aria-label="Titre dans le mail">Une idée parfum du mois</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
         <p class="x"><b>×59</b><small>ses vues habituelles</small></p>
-        <p class="quoi">Les coffrets en promotion, les bons plans, ou le tri de ta collection.</p>
       </article>
     </div>
+    <p class="petit centre" style="margin-top:16px">4 titres cachés : les 5 tendances en clair dans ton mail.</p>
   </div>
   <div class="in etroit">
     <div class="fiche">
-      <p class="surtitre">Tendance 03, telle qu'elle part dans le mail</p>
+      <p class="surtitre">Tendance 03, le début de ce que tu reçois</p>
       <h3 class="titre">Le petit prix contre le cher</h3>
       <div class="col2">
         <div><span class="lb">C'est quoi</span>Un produit trouvé chez Action, chez Zara ou au supermarché, testé en vrai ou comparé à un produit de luxe.</div>
         <div><span class="lb">Pourquoi ça marche</span>Tout le monde veut payer moins, et un prix se lit en une seconde. On l'envoie à une amie.</div>
       </div>
-      <div class="dire"><span class="lb">L'intro à dire</span><q>Trois parfums pas chers qu’on me complimente plus que les chers. Le premier, c’est lui.</q></div>
-      <div class="tourner"><span class="lb">À toi de tourner</span>Le prix ou le rayon à l'écran avant 2 secondes, puis le test chez toi. Une seule promesse (« ça sent le luxe », « ça tient ? »), le verdict à la fin, et annonce l'épisode suivant.</div>
-      <span class="lb" style="margin-top:22px">Les 2 vidéos qui ont marché</span>
-      <div class="vid"><b>×76</b><div><strong>Un compte de moins de 5 000 abonnés</strong><small>Trois flacons en main face caméra, titre « Épisode 1/3 ».</small></div></div>
-      <div class="vid"><b>×24</b><div><strong>Un compte de moins de 10 000 abonnés</strong><small>Le sac du magasin en main, un visage complet pour 60 €.</small></div></div>
-      
-    </div>
-    <div class="centre" style="margin-top:clamp(24px,4vw,40px)">
-      <p class="compte">Reçois les 5 par mail.</p>
-      <p class="petit" style="margin-top:6px">Le numéro en cours arrive tout de suite, avec une tendance expliquée en entier. Le suivant part le <span data-prochain>17 décembre</span>.</p>
-      <a class="btn2" href="#fin">Je reçois les 5 tendances</a>
+      <div class="voile" aria-hidden="true">
+        <div class="dire"><span class="lb">L'intro à dire</span><q>Trois mots pour accrocher, puis la promesse en une phrase, et le premier produit.</q></div>
+        <div class="tourner"><span class="lb">À toi de tourner</span>Ce qu'il faut à l'écran avant 2 secondes, le déroulé du test, la promesse unique et la fin qui donne envie de voir la suite.</div>
+        <span class="lb" style="margin-top:22px">Les 2 vidéos qui ont marché</span>
+        <div class="vid"><b>×76</b><div><strong>Un compte de moins de 5 000 abonnés</strong><small>Ce qu'on voit à l'image, plan par plan.</small></div></div>
+      </div>
+      <div class="suite">
+        <p class="compte">L'intro à dire, quoi tourner et les 2 vidéos : dans ton mail, dans une minute.</p>
+        <form id="f3" novalidate>
+          <label class="piege">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
+          <input id="mail3" type="email" name="email" placeholder="ton@mail.fr" autocomplete="email" aria-label="Ton adresse mail" required>
+          <button type="submit">Je reçois la suite</button>
+        </form>
+        <p class="retour" id="r3" role="status"></p>
+        <p class="petit">Gratuit. Juste ton mail. Tu arrêtes en un clic.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -398,6 +404,7 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
   });
   brancher(document.getElementById("f1"), document.getElementById("r1"));
   brancher(document.getElementById("f2"), document.getElementById("r2"));
+  brancher(document.getElementById("f3"), document.getElementById("r3"));
 }
 </script>
 </body>
