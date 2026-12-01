@@ -378,6 +378,8 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 }
 {
   const SERVICE = "https://talza-commande.onrender.com";
+  // compteur de visites du tableau de bord : sans cookie, sans IP gardée ; ?moi = Gauthier, jamais compté
+  fetch(SERVICE + "/vue?p=accueil" + (/[?&]moi\b/.test(location.search) ? "&moi" : "")).catch(() => {});
   const brancher = (f, r) => f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = new FormData(f), mail = String(d.get("email") || "").trim();
