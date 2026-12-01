@@ -111,15 +111,6 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 .qui{color:var(--doux);margin-top:14px}
 .fin{background:radial-gradient(60% 80% at 25% 100%,#ffc2dc 0%,transparent 70%),radial-gradient(60% 80% at 78% 100%,#c9d6ff 0%,transparent 70%),var(--bg)}
 .fin h2{margin-bottom:26px}
-/* preuves : abonnés -> vues */
-.preuves{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.preuves>div{padding:6px 12px;border-left:1px solid var(--filet);display:grid;justify-items:center;gap:8px}
-.preuves>div:first-child{border-left:0}
-.preuves .de{font-weight:700;font-size:15px;color:var(--doux)}
-.preuves .de::after{content:"↓";display:block;color:var(--accent);font-size:18px;line-height:1.2;margin-top:4px}
-.preuves .gros{font-size:clamp(28px,4vw,46px)}
-.preuves .x{display:inline-flex;align-items:baseline;gap:6px;background:var(--nuit);color:#fff;border-radius:999px;padding:6px 14px;font:700 17px var(--titre)}
-.preuves .x small{font:500 12.5px var(--corps);opacity:.8}
 /* tuiles : les cinq tendances, à la manière des pages du rapport */
 .tuiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:clamp(22px,4vw,40px)}
 .tu{display:flex;flex-direction:column;min-width:0}
@@ -151,7 +142,7 @@ li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;
 .vid b{display:grid;place-items:center;min-width:64px;height:54px;padding:0 10px;border-radius:14px;background:var(--nuit);color:#fff;font:700 21px var(--titre)}
 .vid small{display:block;color:var(--doux);font-size:14px}
 @media(max-width:980px){.tuiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;scrollbar-width:none}.tuiles::-webkit-scrollbar{display:none}.tu{flex:0 0 min(62vw,250px);scroll-snap-align:start}}
-@media(max-width:700px){.preuves{grid-template-columns:1fr;row-gap:26px}.preuves>div{border-left:0}.col2{grid-template-columns:1fr}.col2>div+div{border-left:0;padding-left:0;border-top:1px solid var(--filet);margin-top:14px;padding-top:14px}}
+@media(max-width:700px){.col2{grid-template-columns:1fr}.col2>div+div{border-left:0;padding-left:0;border-top:1px solid var(--filet);margin-top:14px;padding-top:14px}}
 /*pied*/
 .pied{border-top:1px solid var(--filet);background:var(--bg);font-size:15px;padding-block:clamp(40px,6vw,72px) 28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .pied .colonnes{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px clamp(20px,3vw,48px)}
@@ -220,44 +211,32 @@ h3.cache,.titre.cache{filter:blur(7px);user-select:none}
   </div>
 </div>
 
-<div class="band">
-  <div class="in">
-    <p class="surtitre centre">Des petits comptes, quand le format est le bon</p>
-    <div class="preuves">
-      <div><span class="de">un compte de moins de 5 000 abonnés</span><span class="gros">plus de 1 M de vues</span><span class="x">×289 <small>ses vues habituelles</small></span></div>
-      <div><span class="de">un compte de moins de 5 000 abonnés</span><span class="gros">plus de 100 k vues</span><span class="x">×76 <small>ses vues habituelles</small></span></div>
-      <div><span class="de">un compte de moins de 1 000 abonnés</span><span class="gros">plus de 20 k vues</span><span class="x">×59 <small>ses vues habituelles</small></span></div>
-    </div>
-    <p class="petit centre" style="margin-top:22px">Trois vidéos du numéro zéro, publiées entre le 15 et le 30 novembre 2026, et pas des cas isolés.<br>Ce sont leurs chiffres, pas une promesse pour les tiens.</p>
-  </div>
-</div>
-
-<div class="band" id="tendances" style="padding-top:0">
+<div class="band" id="tendances">
   <div class="in etroit">
     <h2 class="centre">Les 5 tendances de ce numéro</h2>
     <p class="chapo centre" style="margin-bottom:0">Du 15 au 30 novembre.</p>
   </div>
   <div class="in">
     <div class="tuiles">
+      <article class="tu ch">
+        <div class="tete"><span class="rb">Cheveux</span><h3>La coiffure de fête en moins d'une minute</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
+        <p class="x"><b>×441</b><small>ses vues habituelles</small></p>
+      </article>
       <article class="tu mq">
-        <div class="tete"><span class="rb">Maquillage</span><span class="no">01</span><h3 class="cache" aria-label="Titre dans le mail">Une tendance maquillage</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
+        <div class="tete"><span class="rb">Maquillage</span><h3 class="cache" aria-label="Titre dans le mail">Une tendance maquillage</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
         <p class="x"><b>×150</b><small>ses vues habituelles</small></p>
       </article>
       <article class="tu mq">
-        <div class="tete"><span class="rb">Maquillage</span><span class="no">02</span><h3 class="cache" aria-label="Titre dans le mail">Un geste lèvres précis</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
+        <div class="tete"><span class="rb">Maquillage</span><h3 class="cache" aria-label="Titre dans le mail">Un geste lèvres précis</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
         <p class="x"><b>×9</b><small>ses vues habituelles</small></p>
       </article>
       <article class="tu mq offerte">
-        <div class="tete"><span class="rb">Maquillage · Parfum</span><span class="no">03</span><h3 class="cache" aria-label="Titre dans le mail">Une astuce petit prix</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
+        <div class="tete"><span class="rb">Maquillage</span><h3 class="cache" aria-label="Titre dans le mail">Une astuce petit prix</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
         <p class="x"><b>×76</b><small>ses vues habituelles</small></p>
         <p class="don">Offerte en entier dans le mail</p>
       </article>
-      <article class="tu ch">
-        <div class="tete"><span class="rb">Cheveux</span><span class="no">04</span><h3>La coiffure de fête en moins d'une minute</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="on" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal très fort</p></div>
-        <p class="x"><b>×441</b><small>ses vues habituelles</small></p>
-      </article>
       <article class="tu pf">
-        <div class="tete"><span class="rb">Parfum</span><span class="no">05</span><h3 class="cache" aria-label="Titre dans le mail">Une idée parfum du mois</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
+        <div class="tete"><span class="rb">Parfum</span><h3 class="cache" aria-label="Titre dans le mail">Une idée parfum du mois</h3><p class="force"><span class="sg"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i class="" style="height:14px"></i><i class="" style="height:17px"></i></span>Signal fort</p></div>
         <p class="x"><b>×59</b><small>ses vues habituelles</small></p>
       </article>
     </div>
@@ -272,37 +251,11 @@ h3.cache,.titre.cache{filter:blur(7px);user-select:none}
       <p class="petit">Gratuit, dans ta boîte mail en une minute.</p>
     </div>
   </div>
-  <div class="in etroit">
-    <div class="fiche">
-      <p class="surtitre">Tendance 03 · offerte en entier dans le mail · le début</p>
-      <h3 class="titre cache" aria-label="Titre dans le mail">Une astuce petit prix</h3>
-      <div class="col2">
-        <div><span class="lb">C'est quoi</span>Un produit trouvé chez Action, chez Zara ou au supermarché, testé en vrai ou comparé à un produit de luxe.</div>
-        <div><span class="lb">Pourquoi ça marche</span>Tout le monde veut payer moins, et un prix se lit en une seconde. On l'envoie à une amie.</div>
-      </div>
-      <div class="voile" aria-hidden="true">
-        <div class="dire"><span class="lb">L'intro à dire</span><q>Trois mots pour accrocher, puis la promesse en une phrase, et le premier produit.</q></div>
-        <div class="tourner"><span class="lb">À toi de tourner</span>Ce qu'il faut à l'écran avant 2 secondes, le déroulé du test, la promesse unique et la fin qui donne envie de voir la suite.</div>
-        <span class="lb" style="margin-top:22px">Les 2 vidéos qui ont marché</span>
-        <div class="vid"><b>×76</b><div><strong>Un compte de moins de 5 000 abonnés</strong><small>Ce qu'on voit à l'image, plan par plan.</small></div></div>
-      </div>
-      <div class="suite">
-        <p class="compte">L'intro à dire, quoi tourner et les 2 vidéos : dans ton mail, dans une minute.</p>
-        <form id="f3" novalidate>
-          <label class="piege">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
-          <input id="mail3" type="email" name="email" placeholder="ton@mail.fr" autocomplete="email" aria-label="Ton adresse mail" required>
-          <button type="submit">Débloquer la suite</button>
-        </form>
-        <p class="retour" id="r3" role="status"></p>
-        
-      </div>
-    </div>
-  </div>
 </div>
 
 <div class="band" style="padding-top:0">
   <div class="in">
-    <p class="chapo centre" style="margin:0 auto;max-width:640px">On garde les vidéos qui font bien plus que les vues habituelles de leur compte. Pas celles des comptes déjà gros.</p>
+    <p class="chapo centre" style="margin:0 auto;max-width:640px">On garde les vidéos qui font bien plus que les vues habituelles de leur compte, quelle que soit sa taille.</p>
   </div>
 </div>
 
@@ -404,7 +357,6 @@ h3.cache,.titre.cache{filter:blur(7px);user-select:none}
   });
   brancher(document.getElementById("f1"), document.getElementById("r1"));
   brancher(document.getElementById("f2"), document.getElementById("r2"));
-  brancher(document.getElementById("f3"), document.getElementById("r3"));
   brancher(document.getElementById("f4"), document.getElementById("r4"));
 }
 </script>
