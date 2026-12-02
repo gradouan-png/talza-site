@@ -187,6 +187,10 @@ a.btn2[data-achat]{box-shadow:4px 4px 0 var(--accent)}
 .etapes div::before{border-radius:10px}
 .fiche{border-radius:18px;border:1.5px solid var(--nuit);box-shadow:6px 6px 0 var(--nuit)}
 @media(max-width:460px){form{border-radius:16px}}
+.parrain{margin:16px auto 0;max-width:460px;text-align:left;background:#ffeaf2;color:#141a3c;border:1.5px solid #141a3c;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
+.parrain p{margin:0 0 12px}.parrain .act{display:flex;flex-wrap:wrap;gap:8px}
+.parrain .wa,.parrain button{font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;border:1.5px solid #141a3c;cursor:pointer;text-decoration:none}
+.parrain .wa{background:#141a3c;color:#fff}.parrain button{background:transparent;color:#141a3c}
 </style>
 
 </head>
@@ -354,6 +358,19 @@ a.btn2[data-achat]{box-shadow:4px 4px 0 var(--accent)}
       if (!rep.ok) throw new Error(rep.status);
       r.textContent = "C'est noté : le numéro en cours arrive dans ta boîte mail dans quelques minutes. Pense à regarder tes promotions ou tes spams.";
       f.reset();
+      const code = ((await rep.json().catch(() => ({}))).parrain || "");
+      if (/^[a-f0-9]{10}$/.test(code)) {
+        const lien = "https://talza.io/?ref=amie-" + code, b = document.createElement("div"); b.className = "parrain";
+        const t = document.createElement("p"), s = document.createElement("strong"); s.textContent = "Le Radar complet, offert.";
+        t.append(s, " Invite 3 amies créatrices : dès que 3 s'inscrivent avec ton lien, tu le reçois par mail, sans rien payer.");
+        const wa = document.createElement("a"); wa.className = "wa"; wa.target = "_blank"; wa.rel = "noopener";
+        wa.href = "https://wa.me/?text=" + encodeURIComponent("Je reçois Le Radar, les tendances beauté qui percent sur TikTok et Insta, par mail deux fois par mois. C'est gratuit : " + lien);
+        wa.textContent = "Envoyer sur WhatsApp";
+        const co = document.createElement("button"); co.type = "button"; co.textContent = "Copier mon lien";
+        co.addEventListener("click", async () => { try { await navigator.clipboard.writeText(lien); co.textContent = "Lien copié ✓"; } catch (_) { co.textContent = lien.replace("https://", ""); } });
+        const l = document.createElement("div"); l.className = "act"; l.append(wa, co); b.append(t, l);
+        document.querySelectorAll(".parrain").forEach((x) => x.remove()); r.after(b);
+      }
     } catch (_) {
       r.textContent = "L'inscription n'est pas encore ouverte. Reviens dans quelques jours.";
     }
