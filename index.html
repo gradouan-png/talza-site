@@ -361,8 +361,10 @@ a.btn2[data-achat]{box-shadow:4px 4px 0 var(--accent)}
       const code = ((await rep.json().catch(() => ({}))).parrain || "");
       if (/^[a-f0-9]{10}$/.test(code)) {
         const lien = "https://talza.io/?ref=amie-" + code, b = document.createElement("div"); b.className = "parrain";
-        const t = document.createElement("p"), s = document.createElement("strong"); s.textContent = "Le Radar complet, offert.";
-        t.append(s, " Invite 3 amies créatrices : dès que 3 s'inscrivent avec ton lien, tu le reçois par mail, sans rien payer.");
+        const t = document.createElement("p"), s = document.createElement("strong"); s.textContent = "Le Radar complet, 1 mois offert.";
+        const ol = document.createElement("ol"); ol.style.cssText = "margin:8px 0 0;padding-left:20px";
+        for (const x of ["Envoie ton lien à 3 amies créatrices.", "Elles s'inscrivent au Radar gratuit avec ce lien.", "À la 3e, tu actives ton Radar complet : le premier mois est offert, puis 4,90 € par mois, un prix qui ne bougera pas tant que tu restes abonnée."]) { const li = document.createElement("li"); li.textContent = x; ol.append(li); }
+        t.append(s, ol);
         const wa = document.createElement("a"); wa.className = "wa"; wa.target = "_blank"; wa.rel = "noopener";
         wa.href = "https://wa.me/?text=" + encodeURIComponent("Je reçois Le Radar, les tendances beauté qui percent sur TikTok et Insta, par mail deux fois par mois. C'est gratuit : " + lien);
         wa.textContent = "Envoyer sur WhatsApp";
